@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bacigar. — Bakso Aci & Cuanki Asli Garut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #C84B11;
+      --terracotta-dark: #A63A08;
+      --cream: #F7F1E5;
+      --cream-card: #FFFDF8;
+      --brown: #4A2511;
+      --brown-soft: #6B3E26;
+      --sage: #3B8C66;
+      --chili: #D94E28;
+      --turmeric: #E2A02E;
+      --warm-sand: #EAE0CE;
+      --border-soft: rgba(74, 37, 17, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--terracotta);
+      color: var(--brown);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    .outer-frame {
+      padding: 8px 8px 92px 8px;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 640px) {
+      .outer-frame {
+        padding: 24px 20px 104px 20px;
+      }
+    }
+
+    .paper-sheet {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(74, 37, 17, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(42, 16, 4, 0.25);
+    }
+
+    /* Top Bar Ringkas */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 12px 14px 4px 14px;
+      flex-wrap: wrap;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cream-card);
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .map-btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #E7F3D8;
+      color: #245214;
+      border: 1px solid rgba(36, 82, 20, 0.18);
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .status-pill.po-mode {
+      background: #FFF0D6;
+      color: #8A4B00;
+      border-color: rgba(138, 75, 0, 0.2);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2E8B57;
+      flex-shrink: 0;
+    }
+
+    .status-pill.po-mode .status-dot {
+      background: #D97706;
+    }
+
+    /* Hero 3 Mangkok Sejajar Proporsional (Utuh di Area Aman HP) */
+    .hero {
+      text-align: center;
+      padding: 6px 14px 20px 14px;
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(3.3rem, 14vw, 5rem);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      color: var(--terracotta);
+      margin: 4px 0 6px 0;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown-soft);
+      margin: 0 0 14px 0;
+    }
+
+    .hero-triptych {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 14px auto;
+      padding: 0 4px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-triptych {
+        gap: 14px;
+      }
+    }
+
+    .bowl-side {
+      width: 25%;
+      max-width: 112px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(74, 37, 17, 0.14));
+      transform: translateY(4px);
+    }
+
+    .bowl-center {
+      width: 38%;
+      max-width: 168px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 12px 20px rgba(74, 37, 17, 0.22));
+      z-index: 2;
+    }
+
+    /* Info Jadwal & Konfirmasi */
+    .schedule-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--cream-card);
+      border: 1px dashed rgba(200, 75, 17, 0.45);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--brown);
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 12px auto;
+    }
+
+    .schedule-strip strong {
+      color: var(--terracotta);
+    }
+
+    /* Featured Card: Paket Komplit */
+    .featured-card {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF4EB 100%);
+      border: 2px solid var(--terracotta);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: left;
+      max-width: 460px;
+      margin: 0 auto;
+      box-shadow: 0 8px 20px rgba(200, 75, 17, 0.12);
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--terracotta);
+      color: #FFFDF8;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .featured-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .featured-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--brown);
+      margin: 0;
+    }
+
+    .featured-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .featured-desc {
+      font-size: 12px;
+      color: var(--brown-soft);
+      margin: 0 0 10px 0;
+      line-height: 1.4;
+    }
+
+    .featured-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .featured-btn {
+      flex: 1;
+      min-width: 180px;
+      min-height: 42px;
+      background: var(--terracotta);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 9px 14px;
+    }
+
+    .featured-btn:active {
+      background: var(--terracotta-dark);
+      transform: scale(0.98);
+    }
+
+    .reorder-btn {
+      min-height: 42px;
+      background: var(--cream-card);
+      color: var(--brown);
+      border: 1.5px solid var(--brown);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    /* Langkah 1: Grid 2x2 Paket Utama */
+    .brown-band {
+      background-color: var(--brown);
+      color: var(--cream);
+      padding: 20px 14px 22px 14px;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .band-header {
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .band-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20.5px;
+      font-weight: 700;
+      margin: 0 0 2px 0;
+      color: #FFF6E9;
+    }
+
+    .band-desc {
+      font-size: 12.5px;
+      color: rgba(247, 241, 229, 0.8);
+      margin: 0;
+    }
+
+    .base-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .base-card {
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--cream-card);
+      color: var(--brown);
+      border: 2.5px solid transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .base-card.selected {
+      border-color: #FFFDF8;
+      box-shadow: 0 0 0 3px var(--terracotta);
+    }
+
+    .card-top-accent {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      width: fit-content;
+      margin-bottom: 6px;
+      color: #FFFDF8;
+    }
+
+    .accent-turmeric { background-color: var(--turmeric); color: var(--brown); }
+    .accent-sage { background-color: var(--sage); }
+    .accent-chili { background-color: var(--chili); }
+    .accent-brown { background-color: var(--brown-soft); }
+
+    .card-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 2px 0;
+      line-height: 1.15;
+    }
+
+    .card-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--terracotta);
+      margin: 0 0 6px 0;
+    }
+
+    .card-items {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--brown-soft);
+      margin: 0 0 10px 0;
+    }
+
+    .card-select-btn {
+      width: 100%;
+      min-height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: var(--warm-sand);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .base-card.selected .card-select-btn {
+      background: var(--terracotta);
+      color: #FFFDF8;
+    }
+
+    /* Section Umum */
+    .section-box {
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      margin: 0;
+      color: var(--brown);
+    }
+
+    /* Multi-Mangkok Tabs */
+    .bowl-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .bowl-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bowl-tab {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--brown);
+      background: var(--cream-card);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bowl-tab.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFDF8;
+    }
+
+    .add-bowl-btn {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--terracotta);
+      background: rgba(200, 75, 17, 0.08);
+      color: var(--terracotta);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bowl-status-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bowl-status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .delete-bowl-btn {
+      background: #FDE8E8;
+      color: #B91C1C;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .pref-group {
+      margin-top: 10px;
+    }
+
+    .pref-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--brown-soft);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .opt-pill {
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--cream);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .opt-pill.active {
+      background: var(--brown);
+      color: #FFFDF8;
+      border-color: var(--brown);
+    }
+
+    /* Filter Kategori Topping */
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--cream-card);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-tab.active {
+      background: var(--terracotta);
+      color: #FFFDF8;
+      border-color: var(--terracotta);
+    }
+
+    /* Daftar Topping & Minuman */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--brown);
+      margin: 0;
+    }
+
+    .item-price {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--terracotta);
+      margin: 1px 0 0 0;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--brown);
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn.plus {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFDF8;
+    }
+
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+
+    .step-qty {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    /* Langkah 4: Checkout Ringkas */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--brown);
+    }
+
+    .form-label span.req {
+      color: var(--terracotta);
+    }
+
+    /* Font 16px mencegah auto-zoom di layar HP saat mengetik */
+    .form-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(74, 37, 17, 0.25);
+      background: var(--cream-card);
+      color: var(--brown);
+      min-height: 46px;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 75, 17, 0.15);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .method-card {
+      border: 1.5px solid var(--border-soft);
+      background: var(--cream-card);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--brown);
+      min-height: 62px;
+    }
+
+    .method-card.active {
+      border-color: var(--terracotta);
+      background: #FFF3EB;
+      box-shadow: 0 0 0 1px var(--terracotta);
+    }
+
+    .method-title {
+      display: block;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .method-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--brown-soft);
+      line-height: 1.3;
+    }
+
+    /* Kartu Alamat & Google Maps */
+    .location-card {
+      background: #EFE4D0;
+      border: 1px solid rgba(74, 37, 17, 0.18);
+      border-radius: 13px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--brown);
+    }
+
+    .location-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .maps-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 42px;
+      margin-top: 9px;
+      background: var(--cream-card);
+      color: var(--brown);
+      border: 1.5px solid var(--brown);
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .maps-cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Ringkasan Pesanan */
+    .receipt-box {
+      background: var(--cream-card);
+      border: 1.5px dashed rgba(74, 37, 17, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .receipt-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      margin: 0 0 8px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .receipt-subline {
+      font-size: 11.5px;
+      color: var(--brown-soft);
+      margin: -2px 0 6px 8px;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px solid var(--brown);
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+
+    .submit-wa-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: #1F8E43;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(31, 142, 67, 0.25);
+    }
+
+    .submit-wa-btn:disabled {
+      background: #B8B0A4;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .validation-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Smart Sticky Bottom Bar (Muncul hanya saat item > 0) */
+    .sticky-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      max-width: 660px;
+      margin: 0 auto;
+      background: var(--brown);
+      color: #FFFDF8;
+      border-radius: 16px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(32, 12, 2, 0.38);
+      z-index: 90;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .sticky-bar.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sticky-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sticky-count {
+      font-size: 11px;
+      color: rgba(255, 253, 248, 0.78);
+    }
+
+    .sticky-price {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .sticky-cta {
+      background: var(--terracotta);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      min-height: 42px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Popup Konfirmasi Sebelum Kirim WA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 12, 2, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--cream-card);
+      color: var(--brown);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      border: 2px solid var(--terracotta);
+    }
+
+    .modal-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      color: var(--brown);
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: var(--brown-soft);
+      margin: 0 0 12px 0;
+    }
+
+    .modal-summary {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .modal-row:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(74, 37, 17, 0.25);
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-btn-edit {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--brown);
+      background: var(--cream-card);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-btn-confirm {
+      min-height: 44px;
+      border-radius: 11px;
+      border: none;
+      background: #1F8E43;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer & Toast */
+    .footer-info {
+      text-align: center;
+      padding: 16px 14px 20px 14px;
+      font-size: 11.5px;
+      color: var(--brown-soft);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--brown);
+      color: #FFFDF8;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 250;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+        /* --- CSS UNTUK FOTO MANGKOK WEBP --- */
+    .hero-triptych img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+      border-radius: 50%; 
+      transform: scale(1.05); 
+    }
+
+    .bowl-side, .bowl-center {
+      aspect-ratio: 1 / 1; 
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; 
+    }
+
+    .bowl-side {
+      filter: drop-shadow(0 8px 14px rgba(74, 37, 17, 0.18));
+    }
+    .bowl-center {
+      filter: drop-shadow(0 12px 20px rgba(74, 37, 17, 0.28));
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Ditambahkan ke mangkok!</div>
+
+<div class="outer-frame">
+  <main class="paper-sheet">
+
+    <!-- Bar Navigasi Ringkas -->
+    <div class="top-bar">
+      <a class="map-btn" href="https://maps.app.goo.gl/YCe9Hy4haQT5vJud6" target="_blank" rel="noopener noreferrer">
+        📍 Garasi Blok I-11
+      </a>
+      <div id="statusBadge" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">Buka Khusus Rabu Sore</span>
+      </div>
+    </div>
+
+    <!-- Hero 3 Mangkok Sejajar Proporsional -->
+    <header class="hero">
+      <h1 class="brand-title">Bacigar.</h1>
+      <p class="brand-sub">Bakso Aci & Cuanki Asli Garut • Segar & Pedas</p>
+
+      <!-- 3 Mangkok Flatlay Sejajar di Area Aman Layar HP -->
+            <!-- 3 Mangkok Flatlay Sejajar di Area Aman Layar HP -->
+      <div class="hero-triptych" aria-hidden="true">
+        <!-- Mangkok Kiri -->
+        <div class="bowl-side">
+          <img src="images/mangkok-kiri.webp" alt="Cuanki Hemat" loading="lazy" width="300" height="300" />
+        </div>
+
+        <!-- Mangkok Tengah -->
+        <div class="bowl-center">
+          <img src="images/mangkok-tengah.webp" alt="Cuanki Original Pedas" loading="eager" width="400" height="400" />
+        </div>
+
+        <!-- Mangkok Kanan -->
+        <div class="bowl-side">
+          <img src="images/mangkok-kanan.webp" alt="Cuanki Ceker" loading="lazy" width="300" height="300" />
+        </div>
+      </div>
+
+      <!-- Info Jadwal & Konfirmasi -->
+      <div class="schedule-strip">
+        <div>🗓️ <strong>Buka Khusus Setiap Rabu (15.00 – 21.00)</strong></div>
+        <div>💬 Pesanan & kesiapan meja dikabari langsung lewat WhatsApp</div>
+      </div>
+
+      <!-- Kartu Promo "Paket Komplit" (Featured Card) -->
+      <div class="featured-card">
+        <span class="featured-badge">⚡ Rekomendasi Anti Ribet</span>
+        <div class="featured-top">
+          <h2 class="featured-title">Paket Komplit</h2>
+          <span class="featured-price">Rp 18.000</span>
+        </div>
+        <p class="featured-desc">
+          <strong>Cuanki Original + Baci Urat + Pilus Cikur + Es Teh</strong><br/>
+          Racikan bawaan: Pedas Sedang • Kuah Campur • Daun Jeruk
+        </p>
+        <div class="featured-actions">
+          <button type="button" class="featured-btn" onclick="applyQuickCombo()">+ Langsung Pesan Paket Ini</button>
+          <button type="button" id="reorderBtn" class="reorder-btn" style="display:none;" onclick="loadLastOrder()">🔄 Pesan Minggu Lalu</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Langkah 1: Grid 2x2 Paket Utama -->
+    <section class="brown-band">
+      <div class="band-header">
+        <h2 class="band-title">1. Pilih Paket Utama</h2>
+        <p class="band-desc">Pilih paket dasar untuk mangkok yang sedang dirakit.</p>
+      </div>
+      <div class="base-grid" id="baseGrid"></div>
+    </section>
+
+    <!-- Langkah 2: Rakit Multi-Mangkok & 12 Topping -->
+    <section class="section-box" id="builderSection">
+      <div class="section-heading">
+        <h2>2. Rakit Mangkok & Topping</h2>
+      </div>
+
+      <div class="bowl-tabs" id="bowlTabs"></div>
+      <div class="bowl-status-card" id="activeBowlCard"></div>
+
+      <div class="cat-tabs" id="toppingCatTabs">
+        <button type="button" class="cat-tab active" data-cat="all" onclick="setToppingCat('all', this)">Semua (12)</button>
+        <button type="button" class="cat-tab" data-cat="baci" onclick="setToppingCat('baci', this)">Baci & Baso</button>
+        <button type="button" class="cat-tab" data-cat="pelengkap" onclick="setToppingCat('pelengkap', this)">Cuanki / Ceker / Tahu</button>
+      </div>
+
+      <div class="item-list" id="toppingList"></div>
+    </section>
+
+    <!-- Langkah 3: Tambah Minuman -->
+    <section class="section-box">
+      <div class="section-heading">
+        <h2>3. Tambah Minuman</h2>
+      </div>
+      <div class="item-list" id="drinkList"></div>
+    </section>
+
+    <!-- Langkah 4: Checkout Ringkas (Tanpa Delivery) -->
+    <section class="section-box" id="checkoutSection" style="border-bottom:none;">
+      <div class="section-heading">
+        <h2>4. Data Pemesan & Kirim WA</h2>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="custName">Nama Lengkap Pemesan <span class="req">*</span></label>
+        <input type="text" id="custName" class="form-input" placeholder="Contoh: Rina Anggraini" oninput="updateCheckoutState()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="custWa">Nomor WhatsApp Aktif <span class="req">*</span></label>
+        <input type="tel" id="custWa" class="form-input" placeholder="Contoh: 081234567890" oninput="updateCheckoutState()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Metode Pesanan <span class="req">*</span></label>
+        <div class="method-grid">
+          <button type="button" id="btnTakeaway" class="method-card active" onclick="setMethod('takeaway')">
+            <span class="method-title">🛍️ Bungkus / Ambil</span>
+            <span class="method-sub">Ambil di Garasi Blok I-11 (15.00 – 21.00)</span>
+          </button>
+          <button type="button" id="btnDineIn" class="method-card" onclick="setMethod('dinein')">
+            <span class="method-title">🍜 Makan di Tempat</span>
+            <span class="method-sub">Khusus Rabu Sore (15.00 – 21.00)</span>
+          </button>
+        </div>
+
+        <!-- Kartu Alamat & Google Maps -->
+        <div class="location-card">
+          <strong>📍 Lokasi Garasi Bacigar (Blok I-11)</strong>
+          Komplek Permata Kranggan, Blok I No. 11, RT.014/RW.012, Jatisampurna, Kota Bekasi 17433
+          <a class="maps-cta-btn" href="https://maps.app.goo.gl/YCe9Hy4haQT5vJud6" target="_blank" rel="noopener noreferrer">
+            🗺️ Buka Lokasi di Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="orderNote">Catatan Tambahan (Opsional)</label>
+        <input type="text" id="orderNote" class="form-input" placeholder="Contoh: Ambil sekitar jam 4 sore / tanpa seledri" />
+      </div>
+
+      <!-- Struk Ringkasan -->
+      <div class="receipt-box" id="receiptBox"></div>
+
+      <button type="button" id="submitWaBtn" class="submit-wa-btn" disabled onclick="openConfirmModal()">
+        💬 Kirim Pesanan ke WhatsApp
+      </button>
+      <div id="validationHint" class="validation-hint">Pilih minimal 1 menu serta isi Nama Lengkap & Nomor WA.</div>
+    </section>
+
+    <footer class="footer-info">
+      <strong>Bacigar.</strong> — Komplek Permata Kranggan, Blok I No. 11, Jatisampurna, Bekasi<br/>
+      Buka Khusus Rabu Sore (15.00 – 21.00) • WA: 0852-1030-2069
+    </footer>
+  </main>
+</div>
+
+<!-- Smart Sticky Bottom Bar (Hanya muncul saat item >= 1) -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-meta">
+    <span class="sticky-count" id="stickyCount">0 Item • 1 Mangkok</span>
+    <span class="sticky-price" id="stickyPrice">Rp 0</span>
+  </div>
+  <button type="button" class="sticky-cta" onclick="scrollToCheckout()">Lanjut Pesan ↓</button>
+</div>
+
+<!-- Popup Konfirmasi Sebelum Kirim WA -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modalTitle">Sudah yakin dengan pesananmu?</h3>
+    <p class="modal-sub">Cek dulu ringkasan di bawah sebelum diteruskan ke WhatsApp penjual.</p>
+    <div class="modal-summary" id="modalSummary"></div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-edit" onclick="closeConfirmModal()">✏️ Cek / Edit Lagi</button>
+      <button type="button" class="modal-btn-confirm" onclick="confirmAndSendWA()">✅ Ya, Kirim ke WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const WA_SELLER = '6285210302069';
+
+  const BASE_MENUS = [
+    {
+      id: 'hemat',
+      name: 'Cuanki Hemat',
+      price: 10000,
+      accent: 'accent-turmeric',
+      tag: 'Pas & Hemat',
+      desc: 'Cuanki, baci, lidah, tahu kering'
+    },
+    {
+      id: 'original',
+      name: 'Cuanki Original',
+      price: 12000,
+      accent: 'accent-sage',
+      tag: 'Favorit',
+      desc: 'Cuanki (2), baso sapi (2), baci (2), lidah, tahu kering'
+    },
+    {
+      id: 'ceker',
+      name: 'Cuanki Ceker',
+      price: 15000,
+      accent: 'accent-chili',
+      tag: 'Komplit',
+      desc: 'Cuanki, baso sapi, baci, lidah, tahu kering, ceker'
+    },
+    {
+      id: 'indomie',
+      name: 'Indomie Kuah',
+      price: 6000,
+      accent: 'accent-brown',
+      tag: 'Klasik',
+      desc: 'Indomie kuah hangat (cocok tambah topping)'
+    }
+  ];
+
+  const TOPPINGS = [
+    { id: 'baci', name: 'Baci (Bakso Aci)', price: 1000, cat: 'baci' },
+    { id: 'baci_urat', name: 'Baci Urat', price: 2000, cat: 'baci' },
+    { id: 'baci_keju', name: 'Baci Keju', price: 2000, cat: 'baci' },
+    { id: 'baso_sapi', name: 'Baso Sapi', price: 2500, cat: 'baci' },
+    { id: 'baso_urat_besar', name: 'Baso Sapi Urat / Besar', price: 6000, cat: 'baci' },
+    { id: 'baso_keju', name: 'Baso Sapi Keju', price: 6000, cat: 'baci' },
+    { id: 'cuanki', name: 'Cuanki', price: 1500, cat: 'pelengkap' },
+    { id: 'ceker', name: 'Ceker', price: 2000, cat: 'pelengkap' },
+    { id: 'lidah', name: 'Lidah', price: 1000, cat: 'pelengkap' },
+    { id: 'cikur', name: 'Pilus Cikur', price: 1000, cat: 'pelengkap' },
+    { id: 'tahu_putih', name: 'Tahu Putih', price: 1000, cat: 'pelengkap' },
+    { id: 'tahu_kering', name: 'Tahu Kering', price: 1000, cat: 'pelengkap' }
+  ];
+
+  const DRINKS = [
+    { id: 'es_teh', name: 'Es Teh', price: 3000 },
+    { id: 'teajus', name: 'Teajus', price: 3000 },
+    { id: 'nutrisari', name: 'Nutrisari Jeruk Peras / Mangga', price: 4000 },
+    { id: 'milo', name: 'Milo', price: 5000 }
+  ];
+
+  function createEmptyBowl() {
+    return {
+      baseId: null,
+      toppings: {},
+      spice: 'Pedas Sedang',
+      broth: 'Kuah Campur',
+      garnish: 'Pakai Daun Jeruk & Bawang'
+    };
+  }
+
+  let state = {
+    bowls: [createEmptyBowl()],
+    activeBowlIndex: 0,
+    drinks: {},
+    method: 'takeaway',
+    toppingCat: 'all'
+  };
+
+  function formatRp(num) {
+    return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function updateScheduleStatus() {
+    const now = new Date();
+    const day = now.getDay(); // 3 = Rabu
+    const badge = document.getElementById('statusBadge');
+    const text = document.getElementById('statusText');
+
+    if (day === 3) {
+      badge.classList.remove('po-mode');
+      text.textContent = 'Buka Rabu Sore (15.00–21.00)';
+    } else {
+      badge.classList.add('po-mode');
+      const daysUntilWed = (3 - day + 7) % 7 || 7;
+      text.textContent = `Open PO Rabu (${daysUntilWed} hari lagi)`;
+    }
+  }
+
+  function renderBaseGrid() {
+    const container = document.getElementById('baseGrid');
+    const activeBowl = state.bowls[state.activeBowlIndex];
+
+    container.innerHTML = BASE_MENUS.map(item => {
+      const isSelected = activeBowl.baseId === item.id;
+      return `
+        <div class="base-card ${isSelected ? 'selected' : ''}">
+          <div>
+            <span class="card-top-accent ${item.accent}">${item.tag}</span>
+            <h3 class="card-name">${item.name}</h3>
+            <div class="card-price">${formatRp(item.price)}</div>
+            <p class="card-items">${item.desc}</p>
+          </div>
+          <button type="button" class="card-select-btn" onclick="selectBase('${item.id}')">
+            ${isSelected ? '✓ Terpilih' : '+ Pilih Paket'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectBase(baseId) {
+    const bowl = state.bowls[state.activeBowlIndex];
+    if (bowl.baseId === baseId) {
+      bowl.baseId = null;
+      showToast('Paket utama dilepas');
+    } else {
+      bowl.baseId = baseId;
+      const found = BASE_MENUS.find(b => b.id === baseId);
+      showToast(`${found.name} masuk Mangkok ${state.activeBowlIndex + 1}`);
+    }
+    renderAll();
+  }
+
+  function renderBowlTabs() {
+    const tabsEl = document.getElementById('bowlTabs');
+    let html = state.bowls.map((_, idx) => `
+      <button type="button" class="bowl-tab ${idx === state.activeBowlIndex ? 'active' : ''}" onclick="switchBowl(${idx})">
+        🍜 Mangkok ${idx + 1}
+      </button>
+    `).join('');
+
+    html += `<button type="button" class="add-bowl-btn" onclick="addNewBowl()">+ Mangkok Lain</button>`;
+    tabsEl.innerHTML = html;
+  }
+
+  function switchBowl(idx) {
+    state.activeBowlIndex = idx;
+    renderAll();
+  }
+
+  function addNewBowl() {
+    state.bowls.push(createEmptyBowl());
+    state.activeBowlIndex = state.bowls.length - 1;
+    showToast(`Mangkok ${state.bowls.length} siap dirakit!`);
+    renderAll();
+    document.getElementById('baseGrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function removeBowl(idx) {
+    if (state.bowls.length <= 1) {
+      state.bowls[0] = createEmptyBowl();
+    } else {
+      state.bowls.splice(idx, 1);
+      if (state.activeBowlIndex >= state.bowls.length) {
+        state.activeBowlIndex = state.bowls.length - 1;
+      }
+    }
+    showToast('Mangkok direset');
+    renderAll();
+  }
+
+  function setBowlPref(key, val) {
+    state.bowls[state.activeBowlIndex][key] = val;
+    renderAll();
+  }
+
+  function renderActiveBowlCard() {
+    const idx = state.activeBowlIndex;
+    const bowl = state.bowls[idx];
+    const base = BASE_MENUS.find(b => b.id === bowl.baseId);
+    const toppingCount = Object.values(bowl.toppings).reduce((a, b) => a + b, 0);
+
+    const spiceOpts = ['Tidak Pedas', 'Pedas Sedang', 'Pedas Nampol'];
+    const brothOpts = ['Kuah Campur', 'Kuah Pisah'];
+    const garnishOpts = ['Pakai Daun Jeruk & Bawang', 'Tanpa Daun Jeruk'];
+
+    document.getElementById('activeBowlCard').innerHTML = `
+      <div class="bowl-status-top">
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--terracotta);text-transform:uppercase;">Merakit Mangkok ${idx + 1}</div>
+          <div style="font-size:14.5px;font-weight:800;margin-top:2px;">
+            ${base ? base.name + ' (' + formatRp(base.price) + ')' : 'Belum pilih paket utama (Topping saja)'}
+          </div>
+          <div style="font-size:12px;color:var(--brown-soft);margin-top:1px;">
+            ${toppingCount > 0 ? toppingCount + ' tambahan topping dipilih' : 'Belum ada topping tambahan'}
+          </div>
+        </div>
+        ${(state.bowls.length > 1 || base || toppingCount > 0) ? `<button type="button" class="delete-bowl-btn" onclick="removeBowl(${idx})">Reset</button>` : ''}
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Level Pedas Mangkok ${idx + 1}:</span>
+        <div class="pill-row">
+          ${spiceOpts.map(opt => `<button type="button" class="opt-pill ${bowl.spice === opt ? 'active' : ''}" onclick="setBowlPref('spice', '${opt}')">${opt}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Penyajian Kuah & Aroma:</span>
+        <div class="pill-row">
+          ${brothOpts.map(opt => `<button type="button" class="opt-pill ${bowl.broth === opt ? 'active' : ''}" onclick="setBowlPref('broth', '${opt}')">${opt}</button>`).join('')}
+          ${garnishOpts.map(opt => `<button type="button" class="opt-pill ${bowl.garnish === opt ? 'active' : ''}" onclick="setBowlPref('garnish', '${opt}')">${opt}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function setToppingCat(cat, btnEl) {
+    state.toppingCat = cat;
+    document.querySelectorAll('.cat-tab').forEach(el => el.classList.remove('active'));
+    btnEl.classList.add('active');
+    renderToppings();
+  }
+
+  function changeTopping(id, delta) {
+    const bowl = state.bowls[state.activeBowlIndex];
+    const curr = bowl.toppings[id] || 0;
+    const next = Math.max(0, curr + delta);
+    if (next === 0) {
+      delete bowl.toppings[id];
+    } else {
+      bowl.toppings[id] = next;
+    }
+    renderAll();
+  }
+
+  function renderToppings() {
+    const bowl = state.bowls[state.activeBowlIndex];
+    const filtered = state.toppingCat === 'all'
+      ? TOPPINGS
+      : TOPPINGS.filter(t => t.cat === state.toppingCat);
+
+    document.getElementById('toppingList').innerHTML = filtered.map(t => {
+      const qty = bowl.toppings[t.id] || 0;
+      return `
+        <div class="item-row">
+          <div class="item-info">
+            <p class="item-name">${t.name}</p>
+            <p class="item-price">${formatRp(t.price)}</p>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" aria-label="Kurangi ${t.name}" onclick="changeTopping('${t.id}', -1)">−</button>
+            <span class="step-qty">${qty}</span>
+            <button type="button" class="step-btn plus" aria-label="Tambah ${t.name}" onclick="changeTopping('${t.id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function changeDrink(id, delta) {
+    const curr = state.drinks[id] || 0;
+    const next = Math.max(0, curr + delta);
+    if (next === 0) {
+      delete state.drinks[id];
+    } else {
+      state.drinks[id] = next;
+    }
+    renderAll();
+  }
+
+  function renderDrinks() {
+    document.getElementById('drinkList').innerHTML = DRINKS.map(d => {
+      const qty = state.drinks[d.id] || 0;
+      return `
+        <div class="item-row">
+          <div class="item-info">
+            <p class="item-name">${d.name}</p>
+            <p class="item-price">${formatRp(d.price)}</p>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" aria-label="Kurangi ${d.name}" onclick="changeDrink('${d.id}', -1)">−</button>
+            <span class="step-qty">${qty}</span>
+            <button type="button" class="step-btn plus" aria-label="Tambah ${d.name}" onclick="changeDrink('${d.id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setMethod(method) {
+    state.method = method;
+    document.getElementById('btnTakeaway').classList.toggle('active', method === 'takeaway');
+    document.getElementById('btnDineIn').classList.toggle('active', method === 'dinein');
+    updateCheckoutState();
+  }
+
+  function calculateTotals() {
+    let grandTotal = 0;
+    let totalItems = 0;
+    let activeBowlsCount = 0;
+
+    state.bowls.forEach(bowl => {
+      let bowlHasItem = false;
+      if (bowl.baseId) {
+        const base = BASE_MENUS.find(b => b.id === bowl.baseId);
+        if (base) {
+          grandTotal += base.price;
+          totalItems += 1;
+          bowlHasItem = true;
+        }
+      }
+      Object.entries(bowl.toppings).forEach(([tid, qty]) => {
+        const top = TOPPINGS.find(t => t.id === tid);
+        if (top && qty > 0) {
+          grandTotal += top.price * qty;
+          totalItems += qty;
+          bowlHasItem = true;
+        }
+      });
+      if (bowlHasItem) activeBowlsCount += 1;
+    });
+
+    Object.entries(state.drinks).forEach(([did, qty]) => {
+      const dr = DRINKS.find(d => d.id === did);
+      if (dr && qty > 0) {
+        grandTotal += dr.price * qty;
+        totalItems += qty;
+      }
+    });
+
+    return { grandTotal, totalItems, activeBowlsCount };
+  }
+
+  function renderReceipt() {
+    const box = document.getElementById('receiptBox');
+    const { grandTotal, totalItems } = calculateTotals();
+
+    if (totalItems === 0) {
+      box.innerHTML = `
+        <div class="receipt-title">Ringkasan Pesanan</div>
+        <div style="font-size:12.5px;color:var(--brown-soft);">Keranjang masih kosong. Silakan pilih paket utama, topping, atau minuman di atas.</div>
+      `;
+      return;
+    }
+
+    let lines = '<div class="receipt-title">Ringkasan Pesanan</div>';
+
+    state.bowls.forEach((bowl, idx) => {
+      const base = BASE_MENUS.find(b => b.id === bowl.baseId);
+      const topEntries = Object.entries(bowl.toppings).filter(([, q]) => q > 0);
+      if (!base && topEntries.length === 0) return;
+
+      let bowlSubtotal = base ? base.price : 0;
+      topEntries.forEach(([tid, q]) => {
+        const t = TOPPINGS.find(x => x.id === tid);
+        if (t) bowlSubtotal += t.price * q;
+      });
+
+      lines += `
+        <div class="receipt-line">
+          <strong>Mangkok ${idx + 1}: ${base ? base.name : 'Racikan Topping'}</strong>
+          <strong>${formatRp(bowlSubtotal)}</strong>
+        </div>
+        <div class="receipt-subline">
+          ${topEntries.map(([tid, q]) => {
+            const t = TOPPINGS.find(x => x.id === tid);
+            return `+ ${q}x ${t.name} (${formatRp(t.price * q)})`;
+          }).join('<br/>')}
+          ${topEntries.length > 0 ? '<br/>' : ''}
+          <em>${bowl.spice} • ${bowl.broth} • ${bowl.garnish}</em>
+        </div>
+      `;
+    });
+
+    const drinkEntries = Object.entries(state.drinks).filter(([, q]) => q > 0);
+    if (drinkEntries.length > 0) {
+      lines += `<div style="margin-top:6px;font-weight:700;font-size:12.5px;">Minuman:</div>`;
+      drinkEntries.forEach(([did, q]) => {
+        const d = DRINKS.find(x => x.id === did);
+        lines += `
+          <div class="receipt-line">
+            <span>${q}x ${d.name}</span>
+            <span>${formatRp(d.price * q)}</span>
+          </div>
+        `;
+      });
+    }
+
+    lines += `
+      <div class="receipt-total">
+        <span>Total Estimasi</span>
+        <span style="color:var(--terracotta);">${formatRp(grandTotal)}</span>
+      </div>
+    `;
+
+    box.innerHTML = lines;
+  }
+
+  function updateCheckoutState() {
+    const { grandTotal, totalItems, activeBowlsCount } = calculateTotals();
+    const stickyBar = document.getElementById('stickyBar');
+
+    if (totalItems > 0) {
+      stickyBar.classList.add('visible');
+      document.getElementById('stickyCount').textContent = `${totalItems} Item • ${Math.max(1, activeBowlsCount)} Mangkok`;
+      document.getElementById('stickyPrice').textContent = formatRp(grandTotal);
+    } else {
+      stickyBar.classList.remove('visible');
+    }
+
+    const name = document.getElementById('custName').value.trim();
+    const wa = document.getElementById('custWa').value.trim();
+
+    const hasMenu = totalItems > 0;
+    const hasName = name.length >= 2;
+    const hasWa = wa.replace(/\D/g, '').length >= 9;
+
+    const isValid = hasMenu && hasName && hasWa;
+    document.getElementById('submitWaBtn').disabled = !isValid;
+
+    const hint = document.getElementById('validationHint');
+    if (isValid) {
+      hint.style.display = 'none';
+    } else {
+      hint.style.display = 'block';
+      if (!hasMenu) hint.textContent = 'Pilih minimal 1 menu makanan atau minuman dulu.';
+      else if (!hasName) hint.textContent = 'Isi Nama Lengkap pemesan agar penjual tidak bingung.';
+      else if (!hasWa) hint.textContent = 'Isi Nomor WhatsApp aktif minimal 9 digit.';
+    }
+  }
+
+  function applyQuickCombo() {
+    state.bowls = [{
+      baseId: 'original',
+      toppings: { baci_urat: 1, cikur: 1 },
+      spice: 'Pedas Sedang',
+      broth: 'Kuah Campur',
+      garnish: 'Pakai Daun Jeruk & Bawang'
+    }];
+    state.activeBowlIndex = 0;
+    state.drinks = { es_teh: 1 };
+    showToast('Paket Komplit (Rp 18.000) masuk keranjang!');
+    renderAll();
+    scrollToCheckout();
+  }
+
+  function loadLastOrder() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('bacigar_last_order'));
+      if (saved && saved.bowls) {
+        state.bowls = saved.bowls;
+        state.drinks = saved.drinks || {};
+        state.activeBowlIndex = 0;
+        if (saved.name) document.getElementById('custName').value = saved.name;
+        if (saved.wa) document.getElementById('custWa').value = saved.wa;
+        if (saved.method) setMethod(saved.method);
+        showToast('Pesanan minggu lalu dimuat!');
+        renderAll();
+      }
+    } catch (e) {}
+  }
+
+  function checkSavedOrder() {
+    try {
+      if (localStorage.getItem('bacigar_last_order')) {
+        document.getElementById('reorderBtn').style.display = 'inline-block';
+      }
+    } catch (e) {}
+  }
+
+  function scrollToCheckout() {
+    document.getElementById('checkoutSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function getMethodLabel() {
+    return state.method === 'takeaway'
+      ? 'Bungkus / Ambil di Garasi Blok I-11'
+      : 'Makan di Tempat (Khusus Rabu Sore)';
+  }
+
+  function openConfirmModal() {
+    const name = document.getElementById('custName').value.trim();
+    const { grandTotal, totalItems, activeBowlsCount } = calculateTotals();
+
+    document.getElementById('modalSummary').innerHTML = `
+      <div class="modal-row">
+        <span>Pemesan:</span>
+        <strong>${name}</strong>
+      </div>
+      <div class="modal-row">
+        <span>Metode:</span>
+        <strong>${state.method === 'takeaway' ? '🛍️ Bungkus / Ambil' : '🍜 Makan di Tempat'}</strong>
+      </div>
+      <div class="modal-row">
+        <span>Pesanan:</span>
+        <span>${totalItems} Item (${Math.max(1, activeBowlsCount)} Mangkok)</span>
+      </div>
+      <div class="modal-row">
+        <span>Total Estimasi:</span>
+        <span style="color:var(--terracotta);">${formatRp(grandTotal)}</span>
+      </div>
+    `;
+
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function closeConfirmModal() {
+    document.getElementById('confirmModal').classList.remove('open');
+  }
+
+  function confirmAndSendWA() {
+    closeConfirmModal();
+
+    const name = document.getElementById('custName').value.trim();
+    const wa = document.getElementById('custWa').value.trim();
+    const note = document.getElementById('orderNote').value.trim();
+    const { grandTotal } = calculateTotals();
+
+    try {
+      localStorage.setItem('bacigar_last_order', JSON.stringify({
+        bowls: state.bowls,
+        drinks: state.drinks,
+        name,
+        wa,
+        method: state.method
+      }));
+      checkSavedOrder();
+    } catch (e) {}
+
+    let msg = `*PESANAN BARU — BACIGAR.*\n`;
+    msg += `────────────────────\n`;
+    msg += `*Nama:* ${name}\n`;
+    msg += `*No. WA:* ${wa}\n`;
+    msg += `*Metode:* ${getMethodLabel()}\n`;
+    msg += `────────────────────\n`;
+
+    state.bowls.forEach((bowl, idx) => {
+      const base = BASE_MENUS.find(b => b.id === bowl.baseId);
+      const topEntries = Object.entries(bowl.toppings).filter(([, q]) => q > 0);
+      if (!base && topEntries.length === 0) return;
+
+      msg += `*Mangkok ${idx + 1}:* ${base ? base.name + ' (' + formatRp(base.price) + ')' : 'Racikan Topping'}\n`;
+      topEntries.forEach(([tid, q]) => {
+        const t = TOPPINGS.find(x => x.id === tid);
+        msg += `  • ${q}x ${t.name} (${formatRp(t.price * q)})\n`;
+      });
+      msg += `  _Racikan: ${bowl.spice}, ${bowl.broth}, ${bowl.garnish}_\n\n`;
+    });
+
+    const drinkEntries = Object.entries(state.drinks).filter(([, q]) => q > 0);
+    if (drinkEntries.length > 0) {
+      msg += `*Minuman:*\n`;
+      drinkEntries.forEach(([did, q]) => {
+        const d = DRINKS.find(x => x.id === did);
+        msg += `  • ${q}x ${d.name} (${formatRp(d.price * q)})\n`;
+      });
+      msg += `\n`;
+    }
+
+    if (note) {
+      msg += `*Catatan:* ${note}\n`;
+    }
+    msg += `────────────────────\n`;
+    msg += `*TOTAL ESTIMASI: ${formatRp(grandTotal)}*\n`;
+    msg += `_Mohon info lewat WA jika pesanan / tempat sudah siap ya!_`;
+
+    const waUrl = `https://wa.me/${WA_SELLER}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  function renderAll() {
+    renderBaseGrid();
+    renderBowlTabs();
+    renderActiveBowlCard();
+    renderToppings();
+    renderDrinks();
+    renderReceipt();
+    updateCheckoutState();
+  }
+
+  updateScheduleStatus();
+  checkSavedOrder();
+  renderAll();
+</script>
+</body>
+</html>
